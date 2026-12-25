@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lockfile-hosts"
+description = "List the network hosts a dependency install needs, from its lockfiles"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Md Nazmul Islam Khan" }]
+requires-python = ">=3.11"
+dynamic = ["version"]
+
+[project.scripts]
+lockfile-hosts = "lockfile_hosts.cli:main"
+
+[project.urls]
+Source = "https://github.com/mdnazmulislamkhan/lockfile-hosts"
+
+[tool.setuptools]
+packages = ["lockfile_hosts"]
+
+[tool.setuptools.dynamic]
+version = { attr = "lockfile_hosts.__version__" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
